@@ -1,6 +1,21 @@
 version: 2
 updates:
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
+    commit-message:
+      prefix: "ci"
+
+  # npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/code/src/AttendeeSite"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    open-pull-requests-limit: 5
+    pull-request-branch-name:
+      separator: "/"
